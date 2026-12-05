@@ -1,7 +1,8 @@
 # 🛒 HỆ THỐNG QUẢN LÝ SIÊU THỊ MINI (MINISUPERMARKET SYSTEM)
 
 > **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: 229162)  
-> **Bài thực hành:** Buổi 1 – Xây dựng RESTful Web API (In-Memory) & Kết nối WinForms Client (CRUD)
+> **Bài thực hành:** Buổi 1 – Xây dựng RESTful Web API (In-Memory) & Kết nối WinForms Client (CRUD)  
+> **Buổi 2:** Bảo mật & Phân quyền JWT cho Web API (Backend & WinForms Client)
 
 ---
 
@@ -31,16 +32,28 @@ Mini-SuperMarket-nguyenvanba/
 │   │   └── Customer.cs                 # Thực thể Khách hàng thân thiết
 │   ├── Controllers/
 │   │   ├── CategoriesController.cs     # API CRUD & Tìm kiếm Nhóm hàng
-│   │   └── CustomersController.cs      # API CRUD, Tìm kiếm & Kiểm tra trùng SĐT
+│   │   ├── CustomersController.cs      # API CRUD, Tìm kiếm, Kiểm tra trùng SĐT & phân quyền Xóa (Admin)
+│   │   └── AuthController.cs           # Đăng nhập, cấp phát JWT Token (Buổi 2)
 │   └── Program.cs                      # Cấu hình dịch vụ & Swagger UI
 │
 ├── MiniSupermarket.WinForms/           # Dự án Frontend Windows Forms
+│   ├── FormLogin.cs                    # Giao diện Đăng nhập (Buổi 2)
+│   ├── SessionManager.cs               # Lưu Token & Vai trò, gọi API kèm Bearer Token (Buổi 2)
 │   ├── FormMain.cs                     # Menu chọn phân hệ quản lý
 │   ├── FormCategoryManagement.cs       # Giao diện Quản lý Nhóm hàng (CRUD & Search)
 │   └── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
 │
 └── README.md                           # Tài liệu mô tả dự án
 ```
+
+---
+
+## 🔐 3.1. Chức năng Bảo mật JWT (Buổi 2)
+* **`AuthController`:** `POST /api/auth/login` kiểm tra tài khoản và cấp JWT Token (HS256, hạn 2 giờ).
+* **Tài khoản mẫu:** `admin / 123456` (quyền Admin) và `cashier / 123456` (quyền Cashier).
+* **Bảo vệ API:** `CategoriesController` dùng `[Authorize]`, có thêm `admin-dashboard` (chỉ Admin) và `staff-pos` (Admin, Cashier). `CustomersController` dùng `[Authorize(Roles = "Admin,Cashier")]`, riêng Xóa chỉ Admin.
+* **Data Annotations** trên `Customer` (`[Required]`, `[StringLength]`, `[RegularExpression]`, `[Range]`): dữ liệu sai trả về mã 400.
+* **WinForms:** `FormLogin` đăng nhập, `SessionManager` lưu Token và Role, các form gọi API kèm Bearer Token; tài khoản Cashier bị khóa nút Xóa ở form Khách hàng.
 
 ---
 
@@ -53,13 +66,13 @@ Mini-SuperMarket-nguyenvanba/
 4. Thiết lập cột **Action** cho cả 2 project thành **Start**:
    * `MiniSupermarket.API` → **Start**
    * `MiniSupermarket.WinForms` → **Start**
-5. Nhấn **Apply** → **OK**, sau đó nhấn **F5** để khởi chạy đồng thời Web API (Swagger UI) và giao diện WinForms.
+5. Nhấn **Apply** → **OK**, sau đó nhấn **F5** để khởi chạy đồng thời Web API (Swagger UI) và giao diện WinForms (hiện màn hình đăng nhập trước).
 
 > **Lưu ý:** Đảm bảo số cổng (Port) trong `BaseAddress` (ví dụ: `https://localhost:7123/api/`) tại `FormCategoryManagement.cs` và `FormCustomerManagement.cs` trùng khớp với cổng HTTPS đang chạy của `MiniSupermarket.API`.
 
 ---
 
 ## 👨‍💻 5. Tác giả
-* **Họ tên sinh viên:** Nguyen Van Ba
-* **Mã sinh viên:** 2124110181
-* **Lớp học phần:** CCQ2411F
+* **Họ tên sinh viên:** nguyenvanba
+* **Mã sinh viên:** [2124110181]
+* **Lớp học phần:** [CCQ2411F]

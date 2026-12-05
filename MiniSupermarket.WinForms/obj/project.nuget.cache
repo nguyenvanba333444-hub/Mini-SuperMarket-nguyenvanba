@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "eBJAJ/8DnUI=",
+  "success": true,
+  "projectFilePath": "D:\\Mini-SuperMarket-nguyenvanba\\MiniSupermarket.WinForms\\MiniSupermarket.WinForms.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Admin\\.nuget\\packages\\system.net.http.json\\8.0.1\\system.net.http.json.8.0.1.nupkg.sha512"
+  ],
+  "logs": []
+}
